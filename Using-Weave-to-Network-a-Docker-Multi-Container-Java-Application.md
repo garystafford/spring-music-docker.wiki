@@ -34,7 +34,7 @@ If you worked with previous editions of Weave, you will appreciate that Weave ve
 
 ### Weave-based Network
 
-In this post, we will reuse the Java Spring Music application from the last [post](https://programmaticponderings.wordpress.com/2015/09/07/building-and-deploying-a-multi-container-java-spring-mongodb-application-using-docker). However, we will replace the project's static dependencies on Docker links with Weave. This post will demonstrate the most basic features of Weave, using a single cluster. In a future post, we will demonstrate how easily Weave also integrates with multiple clusters. All files for this post can be found in the `weave` branch of the [GitHub](https://github.com/garystafford/spring-music-docker/tree/weave) Repository. Instructions are below.
+In this post, we will reuse the Java Spring Music application from the last [post](https://programmaticponderings.wordpress.com/2015/09/07/building-and-deploying-a-multi-container-java-spring-mongodb-application-using-docker). However, we will replace the project's static dependencies on Docker links with Weave. This post will demonstrate the most basic features of Weave, using a single cluster. In a future post, we will demonstrate how easily Weave also integrates with multiple clusters. All files for this post can be found in the `swarm-weave` branch of the [GitHub](https://github.com/garystafford/spring-music-docker/tree/swarm-weave) Repository. Instructions to clone repository below.
 
 ### Configuration
 
@@ -179,7 +179,8 @@ chmod a+x /usr/local/bin/weave &&
 weave version
 
 # clone project
-git clone -b weave --single-branch https://github.com/garystafford/spring-music-docker.git && 
+git clone -b swarm-weave \
+  --single-branch https://github.com/garystafford/spring-music-docker.git && 
 cd spring-music-docker
 
 # build VM
@@ -202,10 +203,6 @@ eval "$(weave env)" &&
 # test/confirm weave status
 weave status &&
 docker logs weaveproxy
-
-# pull build artifacts, built by Travis CI, 
-# from source code repository
-sh ./pull_build_artifacts.sh
 
 # build images and containers
 docker-compose -f docker-compose.yml -p music up -d
