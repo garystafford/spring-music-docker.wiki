@@ -207,7 +207,8 @@ eval "$(weave env)" &&
 weave status &&
 docker logs weaveproxy
 
-# build images and containers
+# pull and build images and containers
+# this step will take several minutes to pull images first time
 docker-compose -f docker-compose.yml -p music up -d
 
 # wait for container apps to fully start
