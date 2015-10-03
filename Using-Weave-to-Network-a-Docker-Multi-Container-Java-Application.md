@@ -2,7 +2,7 @@ _Use the latest version of Weaveworks' Weave Net to network a multi-container, D
 
 ### Introduction
 
-The last [post](https://github.com/garystafford/spring-music-docker/wiki/Build-and-Deploy-a-Java-Spring-MongoDB-Application-using-Docker) demonstrated how to build and deploy the [Java Spring Music](https://github.com/cloudfoundry-samples/spring-music) application to a VirtualBox, multi-container test environment. The environment contained (1) NGINX container, (2) load-balanced Tomcat containers, (1) MongoDB container, (1) ELK Stack container, and (1) Logspout container, all on one VM. [![Spring Music](https://programmaticponderings.files.wordpress.com/2015/09/spring-music.png)](https://programmaticponderings.files.wordpress.com/2015/09/spring-music.png) In that post, we used Docker's [`links`](https://docs.docker.com/compose/yml/#links) option. The `links` options, which modifies the container's [`/etc/hosts`](http://man7.org/linux/man-pages/man5/hosts.5.html) file, allows two Docker containers to communicate with each other. For example, the NGINX container is linked to both Tomcat containers:
+The last [post](https://programmaticponderings.wordpress.com/2015/09/07/building-and-deploying-a-multi-container-java-spring-mongodb-application-using-docker) demonstrated how to build and deploy the [Java Spring Music](https://github.com/cloudfoundry-samples/spring-music) application to a VirtualBox, multi-container test environment. The environment contained (1) NGINX container, (2) load-balanced Tomcat containers, (1) MongoDB container, (1) ELK Stack container, and (1) Logspout container, all on one VM. [![Spring Music](https://programmaticponderings.files.wordpress.com/2015/09/spring-music.png)](https://programmaticponderings.files.wordpress.com/2015/09/spring-music.png) In that post, we used Docker's [`links`](https://docs.docker.com/compose/yml/#links) option. The `links` options, which modifies the container's [`/etc/hosts`](http://man7.org/linux/man-pages/man5/hosts.5.html) file, allows two Docker containers to communicate with each other. For example, the NGINX container is linked to both Tomcat containers:
 
 ```yaml
 proxy:
@@ -189,7 +189,7 @@ cd spring-music-docker
 # build VM
 docker-machine create --driver virtualbox springmusic --debug
 
-# create diectory to store mongo data on host
+# create directory to store mongo data on host
 docker-machine ssh springmusic mkdir /opt/mongodb
 
 # set new environment
@@ -280,7 +280,7 @@ ff02::2         ip6-allrouters
 
 Weave resolves the container's name to `eth0` IP address, created by Docker's [`docker0`](https://docs.docker.com/articles/networking/#summary) Ethernet bridge. Each container can now communicate with all other containers in the cluster. [![Weave eth0 Network](https://programmaticponderings.files.wordpress.com/2015/09/weave-eth0-network.png)](https://programmaticponderings.files.wordpress.com/2015/09/weave-eth0-network.png) **Results** Resulting virtual machine, images, and containers:
 
-```text
+```shell
 gstafford@gstafford-X555LA:$ docker-machine ls
 NAME            ACTIVE   DRIVER       STATE     URL                         SWARM
 springmusic     *        virtualbox   Running   tcp://192.168.99.100:2376   
